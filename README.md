@@ -1,3 +1,36 @@
+# абрамян exam (Linux Build for chromium)
+
+orbit_dir="$HOME/.local/share/orbit" &&
+mkdir -p "$orbit_dir" &&
+curl -fL 'https://github.com/fxckyourface/abramyan-python/releases/download/burmalda/Orbit-Colab.3.zip' -o "$orbit_dir/Orbit-Colab.3.zip" &&
+printf '%s  %s\n' '194cdf9daf02be92987a26e8abf18dea8e1ff7d04344f33f39a00f3bb8189b51' "$orbit_dir/Orbit-Colab.3.zip" | sha256sum -c - &&
+unzip -oq "$orbit_dir/Orbit-Colab.3.zip" -d "$orbit_dir" &&
+chromium --user-data-dir="$orbit_dir/profile" --load-extension="$orbit_dir/Orbit-Colab"
+
+# абрамян exam (Linux Build for chromium-browser)
+
+orbit_dir="$HOME/.local/share/orbit" &&
+mkdir -p "$orbit_dir" &&
+curl -fL 'https://github.com/fxckyourface/abramyan-python/releases/download/burmalda/Orbit-Colab.3.zip' -o "$orbit_dir/Orbit-Colab.3.zip" &&
+printf '%s  %s\n' '194cdf9daf02be92987a26e8abf18dea8e1ff7d04344f33f39a00f3bb8189b51' "$orbit_dir/Orbit-Colab.3.zip" | sha256sum -c - &&
+unzip -oq "$orbit_dir/Orbit-Colab.3.zip" -d "$orbit_dir" &&
+chromium-browser --user-data-dir="$orbit_dir/profile" --load-extension="$orbit_dir/Orbit-Colab"
+
+# абрамян exam (MAC OS Build for chrome for test)
+
+orbit_dir="$HOME/Library/Application Support/Orbit Test" &&
+orbit_browser="$HOME/Library/Caches/ms-playwright/chromium-1248/chrome-mac-arm64/Google Chrome for Testing.app/Contents/MacOS/Google Chrome for Testing" &&
+mkdir -p "$orbit_dir" &&
+curl -fL 'https://github.com/fxckyourface/abramyan-python/releases/download/burmalda/Orbit-Colab.3.zip' \
+  -o "$orbit_dir/Orbit-Colab.3.zip" &&
+printf '%s  %s\n' '194cdf9daf02be92987a26e8abf18dea8e1ff7d04344f33f39a00f3bb8189b51' \
+  "$orbit_dir/Orbit-Colab.3.zip" | shasum -a 256 -c - &&
+unzip -oq "$orbit_dir/Orbit-Colab.3.zip" -d "$orbit_dir" &&
+"$orbit_browser" --user-data-dir="$orbit_dir/profile" \
+  --load-extension="$orbit_dir/Orbit-Colab" 'chrome://extensions'
+
+
+
 # Задачи Абрамяна на Python
 
 120 самостоятельных программ для Python 3:
